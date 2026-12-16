@@ -28,12 +28,26 @@ A Simple Demonstrator instance of the complete stack, intended to be run locally
 │   ├── ldap-init           # LDAP initialisation files
 │   └── realm-config        # Keycloak realm config for Submission, TRE and Egress
 ├── docker-compose.yml      # Demonstrator docker compose
+├── docker-compose.ide.yml  # Opt-in additions for running services from an IDE (see below)
 ├── .env                    # Environment variables
 └── scripts
     ├── funnel.sh           # Script to automate funnel setup
     ├── starter.sh          # Script to automate demo stack setup
     └── submission-ready.sh # Script to automate submission setup
 ```
+
+### Running services from an IDE against the DemoStack
+To debug a 5S-TES service in Visual Studio (or another IDE) while the rest of the DemoStack runs in Docker:
+
+1. Stop that service's container so only one copy is running, e.g. `docker stop treapi` for the Agent API or `docker stop TRE-Camunda` for Credentials.Camunda.
+2. If you're running **Agent.Api** or **Credentials.Camunda** from the IDE, start the stack with `docker-compose.ide.yml` as well:
+    ```bash
+    docker compose -f docker-compose.yml -f docker-compose.ide.yml up -d
+    ```
+    This publishes Zeebe to `127.0.0.1:26500` (it is otherwise isolated on an internal network) and points Data Egress at the Agent on `http://localhost:5269`. It only adds to the main file; without it the stack is unchanged. To use it every time, set `COMPOSE_FILE=docker-compose.yml:docker-compose.ide.yml` in your shell rather than in the committed `.env`.
+3. Start **Funnel** before the Agent. If the Agent's health check can't reach a service, it removes its sync and scan jobs from Hangfire; use the button on the Agent's deployment admin page to re-enable them.
+
+The services' `appsettings.Development.json` files already point at the DemoStack's published ports.
 
 ### To add New Services to the DemoStack
 1. Create a new docker compose file for the service in `ServiceStack/compose-manifests/`.
