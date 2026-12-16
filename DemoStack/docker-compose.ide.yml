@@ -1,0 +1,26 @@
+# Opt-in additions for running 5S-TES services from an IDE (e.g. Visual Studio) against the DemoStack.
+# Not applied by default. Use it alongside the main file:
+#
+#   docker compose -f docker-compose.yml -f docker-compose.ide.yml up -d
+#
+# Use when running Agent.Api and/or Credentials.Camunda from the IDE instead of their containers
+# (stop `treapi` and `TRE-Camunda` first). Not for production or shared environments.
+services:
+  # Zeebe is isolated on the internal zeebe-net network, so services on the host can't reach it.
+  # Publish its gateway to this machine only (127.0.0.1) for Agent.Api and Credentials.Camunda run from the IDE.
+  zeebe:
+    ports:
+      - "127.0.0.1:26500:26500"
+    environment:
+      - ZEEBE_BROKER_NETWORK_HOST=0.0.0.0
+      - ZEEBE_BROKER_NETWORK_ADVERTISEDHOST=zeebe
+    networks:
+      - zeebe-net
+      - zeebe-host
+
+  DataEgressAPI:
+    environment:
+      - TreAPISettings__Address=http://host.docker.internal:5269
+
+networks:
+  zeebe-host:

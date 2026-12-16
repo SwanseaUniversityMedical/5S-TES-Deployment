@@ -1136,7 +1136,8 @@
         "http://localhost:3000/*",
         "http://tre.localtest.me:8989/*",
         "http://agent.localtest.me:3000/*",
-        "https://localhost:7187/*"
+        "https://localhost:7187/*",
+        "http://localhost:5233/*"
       ],
       "webOrigins": [
         "+"
