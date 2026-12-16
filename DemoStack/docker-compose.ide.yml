@@ -6,11 +6,8 @@
 # Use when running Agent.Api and/or Credentials.Camunda from the IDE instead of their containers
 # (stop `treapi` and `TRE-Camunda` first). Not for production or shared environments.
 services:
-  # Zeebe is isolated on the internal zeebe-net network (#116), so services on the host can't reach it.
+  # Zeebe is isolated on the internal zeebe-net network, so services on the host can't reach it.
   # Publish its gateway to this machine only (127.0.0.1) for Agent.Api and Credentials.Camunda run from the IDE.
-  # Docker won't publish ports from a container that is only on an internal network, so Zeebe also joins
-  # zeebe-host, a plain bridge used only for this port. With two networks the image's default bind address
-  # (`hostname -i`) becomes two IPs and the broker fails to start, so its bind and advertised hosts are set.
   zeebe:
     ports:
       - "127.0.0.1:26500:26500"
@@ -21,8 +18,6 @@ services:
       - zeebe-net
       - zeebe-host
 
-  # With the Agent running from the IDE (on http://localhost:5269), Data Egress must call it on the host
-  # rather than the `treapi` container. Drop this block if you run the Agent in its container.
   DataEgressAPI:
     environment:
       - TreAPISettings__Address=http://host.docker.internal:5269
