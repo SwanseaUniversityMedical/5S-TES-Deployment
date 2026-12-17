@@ -112,6 +112,7 @@ services:
       - JobSettings__DaysAfterExpiryBeforeBucketDeletion=${daysAfterExpiryBeforeBucketDeletion}
       - AgentSettings__TESKAPIURL=${TesAPIUrl}
       - AgentSettings__TESKOutputBucketPrefix=${TesOutputBucketPrefix}
+      - AgentSettings__HealthCheckLogging=${HealthCheckLogging:-false}
       - TreName=${TreName}
       # RABBITMQ settings
       - RabbitMQ__HostAddress=rabbitmq

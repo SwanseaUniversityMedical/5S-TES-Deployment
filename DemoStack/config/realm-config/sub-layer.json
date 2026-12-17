@@ -622,6 +622,16 @@
         "offline_access",
         "uma_authorization"
       ],
+      "clientRoles": {
+        "realm-management": [
+          "manage-clients",
+          "create-client",
+          "view-clients",
+          "query-clients",
+          "manage-users",
+          "view-realm"
+        ]
+      },
       "notBefore": 0,
       "groups": []
     },

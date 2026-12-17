@@ -119,8 +119,8 @@ services:
       - VaultSettings__EnableRetry=true
       - VaultSettings__MaxRetryAttempts=3
       # Keycloak admin API settings
-      - KeycloakAdmin__Username=${KeycloakAdmin__Username}
-      - KeycloakAdmin__Password=${KeycloakAdmin__Password}
+      - KeycloakAdmin__Username=${KeycloakAdmin__Username:-}
+      - KeycloakAdmin__Password=${KeycloakAdmin__Password:-}
       # TRE onboarding JSON (public URLs reachable from remote TRE / Agent hosts)
       - SubmissionApiUrl=${SubmissionApiUrl}
     #  To resolve keycloak hostname for local development
